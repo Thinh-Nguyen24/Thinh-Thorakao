@@ -1,5 +1,6 @@
 /**
  * Component SiteHeader & Cascading Category Menu (js/components/header.js)
+ * - Đã xóa hoàn toàn thanh mona-header-top.
  * - Thanh điều hướng (.site-header) luôn cố định ở đầu trang (position: fixed top: 0) khi lăn chuột.
  * - Bỏ nút "Trang chủ" riêng lẻ (click vào Logo Thorakao đã quay về trang chủ).
  * - Gom 5 mục: Giới thiệu, Sản phẩm, Ưu đãi, Tin tức và Liên hệ vào 1 nút "Danh mục" duy nhất.
@@ -21,50 +22,11 @@ export async function initSiteHeader(activeNav = '') {
   const supportEmail = APP_CONFIG?.CONTACT_INFO?.supportEmail || 'huuthinhit2203@gmail.com';
 
   headerMount.innerHTML = `
-    <!-- Tầng 1: Mona Dark Topbar -->
-    <div class="mona-header-top" id="mona-header-top">
-      <div class="container mona-header-top-inner">
-        <div class="mona-top-contact-list">
-          <a href="tel:02838325946" class="mona-top-contact-item">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-            </svg>
-            <span>(+84) ${escapeHtml(hotline)}</span>
-          </a>
-          <span class="mona-top-divider" aria-hidden="true"></span>
-          <a href="mailto:${escapeHtml(supportEmail)}" class="mona-top-contact-item">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-              <polyline points="22,6 12,13 2,6"></polyline>
-            </svg>
-            <span>${escapeHtml(supportEmail)}</span>
-          </a>
-          <span class="mona-top-divider" aria-hidden="true"></span>
-          <span>Miễn phí giao hàng toàn quốc cho đơn từ <strong style="color: #F5D061;">200.000 ₫</strong></span>
-        </div>
+    <!-- Khoảng đệm giữ chỗ cho thanh Header luôn cố định (position: fixed) ở đầu trang -->
+    <div class="site-header-placeholder is-active" id="site-header-placeholder"></div>
 
-        <div class="mona-top-right-list">
-          <span class="mona-currency-badge">VND, ₫</span>
-          <span class="mona-top-divider" aria-hidden="true"></span>
-          <a href="login.html" id="top-auth-link" class="mona-top-link">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-            </svg>
-            <span id="top-auth-label">Quản trị</span>
-          </a>
-          <span class="mona-top-divider" aria-hidden="true"></span>
-          <a href="cart.html" class="mona-top-link">
-            <span>Giỏ hàng (<span id="top-cart-count">${cartQty}</span>)</span>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Khoảng đệm giữ chỗ khi thanh Header chuyển sang position: fixed lúc cuộn trang -->
-    <div class="site-header-placeholder" id="site-header-placeholder"></div>
-
-    <!-- Tầng 2: Thanh Điều Hướng Chính luôn cố định ở đầu trang khi lăn chuột -->
-    <header class="site-header" id="site-header">
+    <!-- Thanh Điều Hướng Chính luôn cố định ở đầu trang khi lăn chuột -->
+    <header class="site-header is-fixed" id="site-header">
       <div class="container header-inner">
         <a href="index.html" class="brand-logo" aria-label="Về trang chủ Thorakao" title="Về trang chủ Thorakao">
           <img src="assets/images/logo/logo.png" alt="Logo Thorakao" width="170" height="46" />
@@ -481,35 +443,20 @@ export async function initSiteHeader(activeNav = '') {
     </header>
   `;
 
-  // Xử lý ghim cố định thanh điều hướng (position: fixed top: 0) ngay khi lăn chuột qua thanh topbar
+  // Thanh điều hướng (.site-header) luôn cố định ở đầu trang (position: fixed top: 0)
   const siteHeader = document.getElementById('site-header');
-  const topBar = document.getElementById('mona-header-top');
   const placeholder = document.getElementById('site-header-placeholder');
 
-  const onScroll = () => {
+  const syncHeaderLayout = () => {
     if (!siteHeader) return;
-    const threshold = topBar && topBar.offsetHeight > 0 ? topBar.offsetHeight : 1;
-    if (window.scrollY >= threshold) {
-      if (!siteHeader.classList.contains('is-fixed')) {
-        if (placeholder) {
-          placeholder.style.height = `${siteHeader.offsetHeight}px`;
-          placeholder.classList.add('is-active');
-        }
-        siteHeader.classList.add('is-fixed', 'is-scrolled');
-      }
-    } else {
-      if (siteHeader.classList.contains('is-fixed')) {
-        siteHeader.classList.remove('is-fixed', 'is-scrolled');
-        if (placeholder) {
-          placeholder.style.height = '0px';
-          placeholder.classList.remove('is-active');
-        }
-      }
+    if (placeholder) {
+      placeholder.style.height = `${siteHeader.offsetHeight}px`;
     }
+    siteHeader.classList.toggle('is-scrolled', window.scrollY > 4);
   };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
-  onScroll();
+  window.addEventListener('scroll', syncHeaderLayout, { passive: true });
+  window.addEventListener('resize', syncHeaderLayout, { passive: true });
+  syncHeaderLayout();
 
   // Xử lý đóng/mở nút "Danh mục" trên Desktop (hỗ trợ cả click lẫn hover và phím Escape)
   const catWrap = document.getElementById('nav-category-wrap');
@@ -562,9 +509,7 @@ export async function initSiteHeader(activeNav = '') {
   window.addEventListener('thorakao:cart-updated', (e) => {
     const qty = String(e.detail?.totalQuantity ?? getCartTotalQuantity());
     const badge = document.getElementById('header-cart-badge');
-    const topCount = document.getElementById('top-cart-count');
     if (badge) badge.textContent = qty;
-    if (topCount) topCount.textContent = qty;
   });
 
   try {
@@ -575,13 +520,9 @@ export async function initSiteHeader(activeNav = '') {
       const displayName = `Admin (${adminSession.role.toUpperCase()})`;
       const accountLink = document.getElementById('header-account-link');
       const accountLabel = document.getElementById('header-account-label');
-      const topAuthLink = document.getElementById('top-auth-link');
-      const topAuthLabel = document.getElementById('top-auth-label');
       const mobileLink = document.getElementById('mobile-account-link');
       if (accountLink) accountLink.href = adminUrl;
       if (accountLabel) accountLabel.textContent = displayName;
-      if (topAuthLink) topAuthLink.href = adminUrl;
-      if (topAuthLabel) topAuthLabel.textContent = displayName;
       if (mobileLink) mobileLink.href = adminUrl;
     }
   } catch {

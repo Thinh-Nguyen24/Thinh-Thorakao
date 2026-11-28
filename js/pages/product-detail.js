@@ -5,7 +5,7 @@
  * - Tabs: Giới thiệu, Công dụng, Tính năng, Thành phần, Hướng dẫn sử dụng, Lưu ý
  * - Gợi ý sản phẩm liên quan/mua kèm
  */
-import { initSiteHeader } from '../components/header.js?v=4';
+import { initSiteHeader } from '../components/header.js?v=5';
 import { initSiteFooter } from '../components/footer.js';
 import {
   renderLoadingState,
