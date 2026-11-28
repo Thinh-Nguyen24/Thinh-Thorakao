@@ -2,7 +2,7 @@
  * Controller Trang Danh sách Sản phẩm (js/pages/products.js)
  * - Đồng bộ Sidebar danh mục bên trái + Pills danh mục bên trên + Tìm kiếm + Sắp xếp + Phân trang.
  */
-import { initSiteHeader } from '../components/header.js';
+import { initSiteHeader } from '../components/header.js?v=4';
 import { initSiteFooter } from '../components/footer.js';
 import {
   renderLoadingState,

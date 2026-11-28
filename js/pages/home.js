@@ -5,7 +5,7 @@
  *   Huy hiệu tròn xoay 360 độ góc phải dưới + Thanh dọc động SCROLL DOWN góc trái dưới)
  * - Giữ nguyên 3 hình Banner-1.png, Banner-2.png, Banner-3.png của người dùng làm nền full-width.
  */
-import { initSiteHeader } from '../components/header.js';
+import { initSiteHeader } from '../components/header.js?v=4';
 import { initSiteFooter } from '../components/footer.js';
 import {
   renderLoadingState,

@@ -6,7 +6,7 @@
  * - Thông báo lỗi trung lập khi sai email/mật khẩu.
  * - Hỗ trợ gửi email khôi phục mật khẩu và chuyển hướng vào trang Tổng quan Admin (`admin/index.html`).
  */
-import { initSiteHeader } from '../components/header.js';
+import { initSiteHeader } from '../components/header.js?v=4';
 import { initSiteFooter } from '../components/footer.js';
 import { showToast } from '../components/toast.js';
 import {

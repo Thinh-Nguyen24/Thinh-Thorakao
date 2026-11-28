@@ -4,7 +4,7 @@
  * - Hiển thị mã đơn hàng, tóm tắt số tiền, phương thức thanh toán và trạng thái thanh toán thật từ server.
  * - KHÔNG hiển thị "Đã thanh toán thành công" chỉ dựa vào việc quay về trang này.
  */
-import { initSiteHeader } from '../components/header.js';
+import { initSiteHeader } from '../components/header.js?v=4';
 import { initSiteFooter } from '../components/footer.js';
 import { renderLoadingState, renderEmptyState } from '../components/loading.js';
 import { fetchVerifiedOrder } from '../services/order-service.js';
