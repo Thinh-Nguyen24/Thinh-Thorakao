@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Chi tiết sản phẩm mỹ phẩm Thorakao — Công dụng, thành phần, hướng dẫn sử dụng và đặt mua trực tuyến." />
+  <title>Chi tiết sản phẩm — Thorakao</title>
+  <link rel="icon" href="assets/images/logo/logo.png" type="image/png" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages/product-detail.css" />
+</head>
+<body data-page="product-detail">
+  <a href="#main-content" class="skip-link">Chuyển đến nội dung chính</a>
+
+  <div id="site-header-mount"></div>
+
+  <section class="page-hero-banner" aria-label="Tiêu đề trang">
+    <div class="container">
+      <span class="sec-eyebrow">Thorakao Official Store</span>
+      <h1 class="page-title">Chi tiết sản phẩm</h1>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol class="breadcrumb-list">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li class="breadcrumb-separator" aria-hidden="true">/</li>
+          <li><a href="products.html">Sản phẩm</a></li>
+          <li class="breadcrumb-separator" aria-hidden="true">/</li>
+          <li class="breadcrumb-current" id="breadcrumb-product-name" aria-current="page">Chi tiết sản phẩm</li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <main id="main-content" class="container">
+    <!-- Nội dung chi tiết sản phẩm & Tabs -->
+    <div id="product-detail-mount"></div>
+
+    <!-- Sản phẩm liên quan / gợi ý mua kèm -->
+    <section class="section-sm" aria-labelledby="heading-related-products">
+      <div class="section-header">
+        <div>
+          <span class="sec-eyebrow">Gợi ý dành cho bạn</span>
+          <h2 id="heading-related-products" class="section-title">Sản phẩm gợi ý mua kèm</h2>
+          <p class="section-subtitle">Kết hợp mua kèm để đủ điều kiện miễn phí vận chuyển từ 200.000 ₫</p>
+        </div>
+        <a href="products.html" class="btn btn-outline-gray btn-sm">Xem tất cả</a>
+      </div>
+      <div id="related-products-mount"></div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="js/pages/product-detail.js"></script>
+  <script src="js/standalone-runtime.js" defer></script>
+</body>
+</html>

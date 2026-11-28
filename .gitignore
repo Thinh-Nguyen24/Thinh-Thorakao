@@ -1,0 +1,13 @@
+# Environment & secret files
+.env
+.env.*
+!.env.example
+Supabase-Thorakao.txt
+js/config.local.js
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/

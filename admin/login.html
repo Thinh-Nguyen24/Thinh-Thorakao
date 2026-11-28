@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Đăng nhập Khu vực Quản trị (Admin Dashboard) Thorakao." />
+  <title>Đăng nhập Quản trị — Thorakao Admin</title>
+  <link rel="icon" href="../assets/images/logo/logo.png" type="image/png" />
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/pages/auth.css" />
+</head>
+<body data-page="login">
+  <main id="main-content" class="container" style="padding: 48px 16px;">
+    <div class="auth-wrapper" style="max-width: 500px; margin: 0 auto;">
+      <div class="auth-header">
+        <a href="../index.html" style="display: inline-block; margin-bottom: 12px;">
+          <img src="../assets/images/logo/logo.png" alt="Logo Thorakao" style="height: 44px; margin: 0 auto;" />
+        </a>
+        <span class="badge badge-in-stock" style="margin-bottom: 10px; display: inline-block; letter-spacing: 0.8px;">
+          THORAKAO ADMIN PORTAL
+        </span>
+        <h1 class="auth-title">Đăng Nhập Quản Trị</h1>
+        <p class="auth-subtitle">
+          Xác thực tài khoản <strong>Admin</strong> hoặc <strong>Staff</strong> để truy cập hệ thống quản lý.
+        </p>
+      </div>
+
+      <div id="login-alert-mount"></div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email Quản trị <span class="form-required">*</span></label>
+          <input type="email" id="login-email" class="form-control" placeholder="huuthinhit2203@gmail.com" required autocomplete="email" />
+        </div>
+
+        <div class="form-group">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <label class="form-label" for="login-password" style="margin-bottom: 0;">Mật khẩu <span class="form-required">*</span></label>
+            <button type="button" id="btn-toggle-reset" class="auth-link" style="font-size: 13px;">Quên mật khẩu?</button>
+          </div>
+          <input type="password" id="login-password" class="form-control" placeholder="Nhập mật khẩu quản trị" required autocomplete="current-password" />
+        </div>
+
+        <button type="submit" id="btn-login-submit" class="btn btn-primary btn-block">Đăng nhập Quản trị</button>
+      </form>
+
+      <div style="margin-top: 20px; padding: 14px 16px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: 13px;">
+        <div style="font-weight: 700; margin-bottom: 8px;">Tài khoản kiểm thử phân quyền (<code>public.user_roles</code>):</div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+            <span><strong>Admin:</strong> <code>huuthinhit2203@gmail.com</code> / <code>Thorakao@123</code></span>
+            <button type="button" class="btn btn-secondary btn-sm" style="padding: 4px 10px; font-size: 12px;" data-fill-email="huuthinhit2203@gmail.com" data-fill-pass="Thorakao@123">Điền Admin</button>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+            <span><strong>Staff:</strong> <code>staff@thorakao.vn</code> / <code>Thorakao@123</code></span>
+            <button type="button" class="btn btn-secondary btn-sm" style="padding: 4px 10px; font-size: 12px;" data-fill-email="staff@thorakao.vn" data-fill-pass="Thorakao@123">Điền Staff</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="forgot-password-box" style="display: none; margin-top: 20px; padding-top: 18px; border-top: 1px dashed var(--color-border);">
+        <h2 style="font-size: 16px; font-weight: 700; margin-bottom: 8px;">Khôi phục mật khẩu Quản trị</h2>
+        <div id="reset-alert-mount"></div>
+        <form id="forgot-password-form" novalidate>
+          <div class="form-group">
+            <input type="email" id="reset-email-input" class="form-control" placeholder="Nhập email quản trị..." required />
+          </div>
+          <button type="submit" id="btn-reset-submit" class="btn btn-secondary btn-sm btn-block">Gửi yêu cầu đặt lại mật khẩu</button>
+        </form>
+      </div>
+
+      <div class="auth-footer">
+        <a href="../index.html" class="auth-link">&larr; Quay về Trang chủ cửa hàng</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="../js/pages/login.js"></script>
+  <script src="../js/standalone-runtime.js" defer></script>
+</body>
+</html>

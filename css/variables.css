@@ -1,0 +1,48 @@
+/* ==========================================================================
+   THORAKAO x SACDEP24 LAYOUT — DESIGN TOKENS & VARIABLES (css/variables.css)
+   Google Fonts: Montserrat (Headings h1..h5) & Be Vietnam Pro (Body & UI tiếng Việt)
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+
+:root {
+  --color-primary: #AE1928;
+  --color-primary-hover: #8F1421;
+  --color-primary-light: #FDF3F2;
+  --color-accent-gold: #B67E53;
+  --color-accent-green: #86B85E;
+  --color-sage-bg: #F4F6EE;
+  --color-warm-bg: #FDF7F4;
+  --color-dark-bar: #181818;
+  --color-background: #FFFFFF;
+  --color-surface: #F7F7F7;
+  --color-gray: #E6E6E6;
+  --color-text: #202020;
+  --color-text-muted: #6B6B6B;
+  --color-border: #E6E6E6;
+  --color-success: #237A4B;
+  --color-success-bg: #ECFDF3;
+  --color-warning: #B54708;
+  --color-warning-bg: #FFFAEB;
+  --color-error: #B42318;
+  --color-error-bg: #FEF3F2;
+
+  --font-family-base: 'Be Vietnam Pro', 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-family-heading: 'Montserrat', 'Be Vietnam Pro', 'Segoe UI', Roboto, Arial, sans-serif;
+
+  --container-width: 1260px;
+  --header-height: 80px;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-arch: 180px 180px 16px 16px;
+
+  --shadow-card: 0 6px 22px rgba(0, 0, 0, 0.05);
+  --shadow-card-hover: 0 12px 32px rgba(0, 0, 0, 0.11);
+  --shadow-header: 0 4px 20px rgba(0, 0, 0, 0.07);
+  --shadow-dropdown: 0 18px 45px rgba(0, 0, 0, 0.14);
+  --shadow-modal: 0 16px 40px rgba(0, 0, 0, 0.18);
+
+  --transition-fast: 160ms ease;
+  --transition-base: 260ms cubic-bezier(0.25, 0.8, 0.25, 1);
+}

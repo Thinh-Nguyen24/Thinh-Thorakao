@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 270" width="270" height="270">
+  <rect width="270" height="270" fill="#FBFBF7" rx="12"/>
+  <rect x="16" y="16" width="238" height="28" rx="6" fill="#AE1928" opacity="0.1"/>
+  <text x="135" y="34" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#AE1928" text-anchor="middle">DỮ LIỆU MẪU — TODO ẢNH THẬT</text>
+  <ellipse cx="135" cy="195" rx="44" ry="8" fill="#E6E6E6"/>
+  <rect x="108" y="92" width="54" height="98" rx="14" fill="#FDD835" opacity="0.85" stroke="#F9A825" stroke-width="2"/>
+  <rect x="123" y="68" width="24" height="24" rx="4" fill="#FFFFFF" stroke="#F9A825" stroke-width="2"/>
+  <rect x="114" y="118" width="42" height="46" rx="6" fill="#FFFFFF"/>
+  <text x="135" y="138" font-family="Arial, sans-serif" font-size="7.5" font-weight="bold" fill="#AE1928" text-anchor="middle">THORAKAO</text>
+  <text x="135" y="151" font-family="Arial, sans-serif" font-size="7" fill="#6B6B6B" text-anchor="middle">DƯỠNG TÓC</text>
+  <text x="135" y="232" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Tinh Dầu Dưỡng Tóc</text>
+  <text x="135" y="248" font-family="Arial, sans-serif" font-size="10" fill="#6B6B6B" text-anchor="middle">Placeholder minh họa lưới 4 cột</text>
+</svg>

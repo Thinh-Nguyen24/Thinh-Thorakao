@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Giỏ hàng Thorakao — Kiểm tra sản phẩm, phí vận chuyển và tiến hành đặt hàng." />
+  <title>Giỏ hàng của bạn — Thorakao</title>
+  <link rel="icon" href="assets/images/logo/logo.png" type="image/png" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages/cart.css" />
+</head>
+<body data-page="cart">
+  <a href="#main-content" class="skip-link">Chuyển đến nội dung chính</a>
+
+  <div id="site-header-mount"></div>
+
+  <section class="page-hero-banner" aria-label="Tiêu đề trang">
+    <div class="container">
+      <span class="sec-eyebrow">Thorakao Shopping Cart</span>
+      <h1 class="page-title">Giỏ hàng của bạn</h1>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol class="breadcrumb-list">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li class="breadcrumb-separator" aria-hidden="true">/</li>
+          <li class="breadcrumb-current" aria-current="page">Giỏ hàng</li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <main id="main-content" class="container">
+    <!-- Danh sách giỏ hàng & Tóm tắt thanh toán -->
+    <div id="cart-content-mount"></div>
+
+    <!-- Gợi ý sản phẩm mua kèm -->
+    <section class="section" aria-labelledby="heading-cart-suggestions">
+      <div class="section-header">
+        <div>
+          <span class="sec-eyebrow">Ưu đãi vận chuyển</span>
+          <h2 id="heading-cart-suggestions" class="section-title">Gợi ý sản phẩm mua kèm</h2>
+          <p class="section-subtitle">Thêm sản phẩm để đạt mốc miễn phí vận chuyển từ 200.000 ₫</p>
+        </div>
+      </div>
+      <div id="cart-suggestions-mount"></div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="js/pages/cart.js"></script>
+  <script src="js/standalone-runtime.js" defer></script>
+</body>
+</html>

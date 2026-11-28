@@ -1,0 +1,1176 @@
+/* ==========================================================================
+   THORAKAO x SACDEP24 LAYOUT — HOMEPAGE STYLES (css/pages/home.css)
+   Thiết kế chuẩn theo từng Section của https://sacdep24.monamedia.net/
+   ========================================================================== */
+
+/* 1. SEC 5-8: Full-Width Hero Slider chuẩn https://sacdep24.monamedia.net/
+   (Giữ hình Banner-1.png, Banner-2.png, Banner-3.png của người dùng làm nền full-width) */
+.mona-hero-slider-sec {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 0;
+  background-color: #181818;
+}
+
+.mona-hero-slider-sec > .container {
+  max-width: 100%;
+  padding: 0;
+}
+
+.wdt-hero-slider-holder {
+  position: relative;
+  width: 100%;
+  min-height: 780px;
+}
+
+.wdt-hero-slide {
+  display: none;
+  position: relative;
+  width: 100%;
+  min-height: 780px;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  align-items: center;
+  animation: wdtHeroFade 600ms ease-out;
+}
+
+.wdt-hero-slide.is-active {
+  display: flex;
+}
+
+@keyframes wdtHeroFade {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Lớp phủ chuyển sắc giống .elementor-background-overlay trên sacdep24.monamedia.net */
+.wdt-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.08) 50%, rgba(0, 0, 0, 0.35) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.58) 0%, rgba(0, 0, 0, 0.22) 52%, rgba(0, 0, 0, 0.05) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.wdt-hero-inner-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 90px 48px 110px;
+  display: grid;
+  grid-template-columns: 65% 35%;
+  align-items: center;
+}
+
+.wdt-hero-left-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.wdt-heading-holder {
+  padding: 10px 0 58px 0;
+  text-align: left;
+}
+
+.wdt-heading-title {
+  display: block;
+  font-family: Montserrat, var(--font-family-heading);
+  font-size: 60px;
+  font-weight: 400;
+  line-height: 1.12;
+  color: #FFFFFF;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+.wdt-heading-content-wrapper {
+  font-family: var(--font-family-heading);
+  font-size: 60px;
+  font-weight: 400;
+  line-height: 1.18;
+  color: #FFFFFF;
+  margin-top: 4px;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* 2 Nút CTA chữ nhật bo góc 5px chuẩn sacdep24 (#B67E53 & #86B85E) */
+.wdt-hero-btn-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.wdt-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 34px;
+  border-radius: 5px;
+  font-family: var(--font-family-base);
+  font-size: 15px;
+  font-weight: 600;
+  color: #FFFFFF;
+  letter-spacing: 0.4px;
+  transition: background-color 0.3s ease, transform 0.25s ease;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+}
+
+.wdt-hero-btn--primary {
+  background-color: #B67E53;
+}
+
+.wdt-hero-btn--primary:hover {
+  background-color: #86B85E;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.wdt-hero-btn--secondary {
+  background-color: #86B85E;
+}
+
+.wdt-hero-btn--secondary:hover {
+  background-color: #B67E53;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+/* Nút mũi tên Chevron lớn 2 bên (wdt-arrow-pagination-prev / next) */
+.wdt-hero-arrow {
+  position: absolute;
+  top: 45%;
+  transform: translateY(-50%);
+  width: 54px;
+  height: 54px;
+  color: #FFFFFF;
+  background: transparent;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 6;
+  cursor: pointer;
+  transition: color 0.3s ease, transform 0.3s ease;
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.45));
+}
+
+.wdt-hero-arrow:hover {
+  color: #B67E53;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.wdt-hero-arrow svg {
+  width: 46px;
+  height: 46px;
+}
+
+.wdt-hero-arrow--prev {
+  left: 24px;
+}
+
+.wdt-hero-arrow--next {
+  right: 24px;
+}
+
+/* Huy hiệu tròn xoay 360 độ góc phải dưới (wdt-rotate-image-style-1) */
+.wdt-rotate-image-style-1 {
+  position: absolute;
+  right: 54px;
+  bottom: 44px;
+  z-index: 5;
+  width: 190px;
+  height: 190px;
+}
+
+.wdt-rotate-image-container {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+}
+
+.wdt-rotate-ring,
+.wdt-rotate-center {
+  grid-area: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wdt-rotate-ring {
+  width: 190px;
+  height: 190px;
+  animation: wdtRotate360 18s linear infinite;
+}
+
+.wdt-rotate-center {
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+  padding: 12px;
+}
+
+.wdt-rotate-center img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@keyframes wdtRotate360 {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Nút Scroll Down có thanh dọc chạy động ở góc trái dưới (wdt-scrol-down-arrow-style) */
+.wdt-scrol-down-arrow-style {
+  position: absolute;
+  left: 48px;
+  bottom: 22px;
+  z-index: 5;
+}
+
+.wdt-scrol-down-link {
+  display: block;
+  position: relative;
+  padding-top: 90px;
+  text-align: center;
+  color: #FFFFFF;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  transition: color 0.3s ease;
+}
+
+.wdt-scrol-down-link:hover {
+  color: #B67E53;
+}
+
+.wdt-scrol-down-link::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: 2px;
+  height: 80px;
+  background: currentColor;
+  animation: wdtArrowRun 1.4s cubic-bezier(1, 0, 0, 1) infinite;
+}
+
+.wdt-scrol-down-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 68px;
+  margin: 0 auto;
+  width: 12px;
+  height: 12px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(135deg);
+}
+
+.wdt-scrol-down-text {
+  display: block;
+  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+@keyframes wdtArrowRun {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  51% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+/* Chấm chỉ báo slide dưới đáy giữa */
+.wdt-hero-dots {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 6;
+}
+
+.wdt-hero-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  transition: all 0.25s ease;
+}
+
+.wdt-hero-dot.is-active {
+  width: 32px;
+  border-radius: 999px;
+  background-color: #B67E53;
+  border-color: #B67E53;
+}
+
+/* Dual Widescreen Middle Banners (Banner 2 & Banner 3 side-by-side) */
+.mona-dual-banners-sec {
+  padding: 16px 0 56px;
+}
+
+.mona-dual-banners-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.mona-wide-banner-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.mona-wide-banner-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.mona-wide-banner-img-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: #F7F7F7;
+}
+
+.mona-wide-banner-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms ease;
+}
+
+.mona-wide-banner-card:hover .mona-wide-banner-img-wrap img {
+  transform: scale(1.03);
+}
+
+.mona-wide-banner-footer {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: #FFFFFF;
+  border-top: 1px solid var(--color-border);
+}
+
+.mona-wide-banner-title {
+  font-family: var(--font-family-heading);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* 2. SEC 9: 4 Feature Category Highlight Boxes (Serum/Kem Nghệ, Xịt Dưỡng Tóc, Sữa Rửa Mặt, Dưỡng Cơ Thể) */
+.mona-feature-cats-sec {
+  padding: 56px 0 36px;
+  background-color: #FFFFFF;
+}
+
+.mona-feature-cats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.mona-feature-cat-card {
+  background-color: var(--color-warm-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 28px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.mona-feature-cat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--color-accent-gold);
+  background-color: #FFFFFF;
+}
+
+.mona-feature-cat-thumb {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mona-feature-cat-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.mona-feature-cat-title {
+  font-family: var(--font-family-heading);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.mona-feature-cat-desc {
+  font-size: 13.5px;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.mona-feature-cat-link {
+  margin-top: auto;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--color-primary);
+  padding-top: 6px;
+  border-bottom: 1.5px solid var(--color-primary);
+}
+
+/* 3. SEC 10: Natural Solution 2-Column Split (#home_ii_down_page — Mẫu sacdep24.monamedia.net) */
+.mona-natural-solution-sec {
+  padding: 76px 0;
+  background-color: #E4E4E4;
+  overflow: hidden;
+}
+
+.mona-solution-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+/* Cột trái: wdt-custom-img-overlap-style (vệt cọ màu đào + sản phẩm thảo mộc tách nền đè lên) */
+.mona-solution-visual.wdt-custom-img-overlap-style {
+  position: relative;
+  width: 100%;
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mona-solution-visual .wdt-flash-image-style {
+  width: 84%;
+  max-width: 540px;
+  position: relative;
+  z-index: 1;
+}
+
+.mona-solution-splash-bg {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.mona-solution-overlap-fg-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.mona-solution-overlap-fg {
+  width: 104%;
+  max-width: 660px;
+  height: auto;
+  object-fit: contain;
+  transform: translate(2%, 2%);
+}
+
+/* Cột phải: Nội dung, 4 con dấu tròn SVG và nút + liên hệ */
+.mona-solution-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.mona-solution-content .wdt-heading-holder {
+  padding-bottom: 0;
+  text-align: left;
+  margin-bottom: 28px;
+}
+
+.wdt-solution-subtitle {
+  display: block;
+  font-family: var(--font-family-base);
+  font-size: 13.5px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  color: #202020;
+  margin-bottom: 12px;
+}
+
+.wdt-solution-title {
+  font-family: 'Montserrat', var(--font-family-base);
+  font-size: clamp(32px, 3.3vw, 46px);
+  font-weight: 400;
+  line-height: 1.22;
+  color: #000000;
+  letter-spacing: -0.3px;
+  margin: 0 0 18px 0;
+}
+
+.wdt-solution-desc {
+  font-family: var(--font-family-base);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.68;
+  color: #454545;
+  margin: 0;
+  max-width: 530px;
+}
+
+/* Danh sách 2x2 con dấu tròn SVG (không nền trắng, không viền hộp) */
+.wdt-solution-icon-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px 32px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 36px 0;
+  width: 100%;
+}
+
+.wdt-solution-icon-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.wdt-solution-stamp-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #111111;
+}
+
+.wdt-solution-stamp-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+  display: block;
+}
+
+.wdt-solution-icon-text {
+  font-family: var(--font-family-base);
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #1B1B1B;
+}
+
+/* Hàng dưới: Nút Xem Sản Phẩm (#B67E53) + 2 khối icon tròn Điện thoại & Email */
+.wdt-solution-bottom-row {
+  display: flex;
+  align-items: center;
+  gap: 22px 26px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.wdt-solution-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #B67E53;
+  color: #FFFFFF;
+  font-family: var(--font-family-base);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 15px 26px;
+  border-radius: 5px;
+  border: none;
+  text-decoration: none;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.wdt-solution-btn:hover {
+  background-color: #9A663E;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.wdt-custom-contact-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wdt-contact-icon-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #B67E53;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.wdt-custom-contact-box:hover .wdt-contact-icon-circle {
+  background-color: #9A663E;
+  transform: scale(1.05);
+}
+
+.wdt-contact-icon-circle svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  display: block;
+}
+
+.wdt-contact-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wdt-contact-label {
+  font-family: var(--font-family-base);
+  font-size: 13.5px;
+  font-weight: 400;
+  color: #333333;
+  line-height: 1.3;
+}
+
+.wdt-contact-value {
+  font-family: var(--font-family-base);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #000000;
+  text-decoration: none;
+  line-height: 1.35;
+  transition: color 0.2s ease;
+}
+
+.wdt-contact-value:hover {
+  color: #B67E53;
+}
+
+/* 4. SEC 13: 3-Column Herbal Benefits Showcase (01..04 | Center Bottle + Leaves | 05..08 — Mẫu sacdep24.monamedia.net) */
+.mona-benefits-sec {
+  position: relative;
+  padding: 80px 0 88px;
+  background-color: #FDF3F2;
+  overflow: hidden;
+}
+
+/* Hình vẽ phác thảo quả chanh/thảo mộc trang trí sát mép trái giống mẫu */
+.mona-benefits-citrus-deco {
+  position: absolute;
+  left: 0;
+  top: 138px;
+  width: 175px;
+  height: auto;
+  pointer-events: none;
+  z-index: 1;
+  user-select: none;
+}
+
+.mona-benefits-header {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 48px;
+}
+
+.mona-benefits-eyebrow {
+  display: block;
+  font-family: 'Montserrat', var(--font-family-base);
+  font-size: 13px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  color: #202020;
+  margin-bottom: 10px;
+}
+
+.mona-benefits-main-title {
+  font-family: 'Montserrat', var(--font-family-heading);
+  font-size: clamp(30px, 3.1vw, 42px);
+  font-weight: 400;
+  line-height: 1.24;
+  color: #000000;
+  letter-spacing: -0.2px;
+  margin: 0 0 14px 0;
+}
+
+.mona-benefits-subtitle {
+  font-family: var(--font-family-base);
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: #4A4A4A;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.mona-benefits-3col {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 390px 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.mona-benefit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.mona-benefit-item {
+  position: relative;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 6px 0;
+}
+
+/* Cột trái 01..04: Căn phải, tạo đường cong vòng cung tại mục 02 & 03 */
+.mona-benefit-list--left .mona-benefit-item {
+  text-align: right;
+  padding-right: 12px;
+}
+
+.mona-benefit-list--left .mona-benefit-item--arc-left {
+  margin-right: 46px;
+}
+
+/* Cột phải 05..08: Căn trái, tạo đường cong vòng cung tại mục 06 & 07 */
+.mona-benefit-list--right .mona-benefit-item {
+  text-align: left;
+  padding-left: 12px;
+}
+
+.mona-benefit-list--right .mona-benefit-item--arc-right {
+  margin-left: 46px;
+}
+
+/* Chữ số 01..08 nét viền mảnh (hollow outline watermark) nằm chìm phía sau tiêu đề */
+.mona-benefit-num {
+  position: absolute;
+  top: -28px;
+  font-family: 'Montserrat', var(--font-family-heading);
+  font-size: 92px;
+  font-weight: 300;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(182, 126, 83, 0.27);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  letter-spacing: -2px;
+}
+
+.mona-benefit-list--left .mona-benefit-num {
+  right: -4px;
+}
+
+.mona-benefit-list--right .mona-benefit-num {
+  left: -14px;
+}
+
+.mona-benefit-content {
+  position: relative;
+  z-index: 1;
+  max-width: 315px;
+}
+
+.mona-benefit-list--left .mona-benefit-content {
+  margin-left: auto;
+}
+
+.mona-benefit-list--right .mona-benefit-content {
+  margin-right: auto;
+}
+
+.mona-benefit-title {
+  font-family: 'Montserrat', var(--font-family-heading);
+  font-size: 14.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 8px;
+  color: #141414;
+}
+
+.mona-benefit-desc {
+  font-family: var(--font-family-base);
+  font-size: 13.5px;
+  font-weight: 400;
+  color: #4A4A4A;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* Cột giữa: Chai tinh chất đứng + lá thảo mộc xanh tỏa ra phía sau (không khung hộp) */
+.mona-benefits-center-visual {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.mona-benefits-center-visual img {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* 5. SEC 16-19: Daily Deal & Category Tabs (mona-sec-uu-dai) */
+.mona-daily-deal-sec {
+  padding: 72px 0;
+  background-color: #FFFFFF;
+}
+
+.mona-deal-banner-split {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 28px;
+  align-items: center;
+  background: linear-gradient(135deg, #1E1E1E 0%, #35161A 60%, #AE1928 100%);
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 36px 40px;
+  margin-bottom: 40px;
+}
+
+.mona-deal-banner-split .sec-eyebrow {
+  color: #F5D061;
+}
+
+.mona-deal-banner-split .section-title {
+  color: #FFFFFF;
+  margin-bottom: 10px;
+}
+
+.mona-deal-banner-split p {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.mona-deal-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.mona-deal-tab-btn {
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text);
+  transition: all var(--transition-fast);
+}
+
+.mona-deal-tab-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.mona-deal-tab-btn.is-active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #FFFFFF;
+}
+
+/* 6. SEC 20 & 21: Testimonials & Beauty Blog (mona-sec-blog) */
+.mona-testimonials-sec {
+  padding: 64px 0;
+  background-color: var(--color-sage-bg);
+  border-top: 1px solid var(--color-border);
+}
+
+.mona-testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.mona-testimonial-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 28px 24px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mona-testimonial-stars {
+  color: #E59819;
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+
+.mona-testimonial-quote {
+  font-size: 14.5px;
+  color: var(--color-text);
+  font-style: italic;
+  line-height: 1.65;
+}
+
+.mona-testimonial-author {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+  font-size: 14px;
+}
+
+.mona-blog-sec {
+  padding: 72px 0 24px;
+}
+
+.mona-blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.mona-blog-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.mona-blog-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.mona-blog-thumb {
+  height: 220px;
+  background-color: var(--color-warm-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.mona-blog-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.mona-blog-body {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 10px;
+}
+
+.mona-blog-meta {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--color-accent-gold);
+}
+
+.mona-blog-title {
+  font-family: var(--font-family-heading);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--color-text);
+}
+
+.mona-blog-excerpt {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.mona-blog-more {
+  margin-top: auto;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  letter-spacing: 0.6px;
+}
+
+@media (max-width: 1024px) {
+  .mona-feature-cats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .mona-benefits-3col {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+  .mona-benefits-center-visual {
+    max-width: 310px;
+    margin: 0 auto;
+  }
+  .mona-benefit-list--left .mona-benefit-item,
+  .mona-benefit-list--right .mona-benefit-item {
+    text-align: center;
+    padding: 8px 0;
+    margin: 0;
+  }
+  .mona-benefit-list--left .mona-benefit-content,
+  .mona-benefit-list--right .mona-benefit-content {
+    margin: 0 auto;
+    max-width: 420px;
+  }
+  .mona-benefit-list--left .mona-benefit-num,
+  .mona-benefit-list--right .mona-benefit-num {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+  .mona-benefits-citrus-deco {
+    width: 120px;
+    opacity: 0.65;
+  }
+  .mona-testimonials-grid,
+  .mona-blog-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1280px) {
+  .wdt-hero-slider-holder,
+  .wdt-hero-slide {
+    min-height: 640px;
+  }
+  .wdt-heading-title,
+  .wdt-heading-content-wrapper {
+    font-size: 48px;
+  }
+}
+
+@media (max-width: 880px) {
+  .mona-solution-grid,
+  .mona-deal-banner-split,
+  .mona-dual-banners-grid,
+  .wdt-hero-inner-container {
+    grid-template-columns: 1fr;
+  }
+  .wdt-hero-slider-holder,
+  .wdt-hero-slide {
+    min-height: 520px;
+  }
+  .wdt-hero-inner-container {
+    padding: 64px 24px 90px;
+    text-align: center;
+  }
+  .wdt-hero-left-col {
+    align-items: center;
+  }
+  .wdt-hero-left-col .wdt-heading-holder {
+    text-align: center;
+    padding-bottom: 32px;
+  }
+  .wdt-heading-title,
+  .wdt-heading-content-wrapper {
+    font-size: 36px;
+  }
+  .wdt-rotate-image-style-1,
+  .wdt-scrol-down-arrow-style {
+    display: none;
+  }
+  .mona-solution-visual.wdt-custom-img-overlap-style {
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 520px) {
+  .mona-feature-cats-grid,
+  .wdt-solution-icon-list {
+    grid-template-columns: 1fr;
+  }
+}

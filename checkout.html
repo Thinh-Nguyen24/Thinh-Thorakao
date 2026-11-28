@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Thanh toán và đặt hàng mỹ phẩm Thorakao — Giao hàng toàn quốc, miễn phí vận chuyển cho đơn từ 200.000 VNĐ." />
+  <title>Thông tin giao hàng &amp; Thanh toán — Thorakao</title>
+  <link rel="icon" href="assets/images/logo/logo.png" type="image/png" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages/cart.css" />
+  <link rel="stylesheet" href="css/pages/checkout.css" />
+</head>
+<body data-page="checkout">
+  <a href="#main-content" class="skip-link">Chuyển đến nội dung chính</a>
+
+  <div id="site-header-mount"></div>
+
+  <section class="page-hero-banner" aria-label="Tiêu đề trang">
+    <div class="container">
+      <span class="sec-eyebrow">Thorakao Secure Checkout</span>
+      <h1 class="page-title">Thông tin giao hàng &amp; Thanh toán</h1>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol class="breadcrumb-list">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li class="breadcrumb-separator" aria-hidden="true">/</li>
+          <li><a href="cart.html">Giỏ hàng</a></li>
+          <li class="breadcrumb-separator" aria-hidden="true">/</li>
+          <li class="breadcrumb-current" aria-current="page">Đặt hàng &amp; Thanh toán</li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <main id="main-content" class="container">
+    <div id="checkout-alert-mount"></div>
+
+    <div id="checkout-main-container" class="checkout-layout">
+      <!-- Form thông tin người nhận & phương thức thanh toán -->
+      <form id="checkout-form" novalidate>
+        <section class="checkout-card" aria-labelledby="heading-receiver">
+          <h2 id="heading-receiver" class="checkout-card-title">1. Thông tin người nhận hàng</h2>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="customer-name">
+                Họ và tên <span class="form-required">*</span>
+              </label>
+              <input
+                type="text"
+                id="customer-name"
+                class="form-control"
+                placeholder="Ví dụ: Nguyễn Văn A"
+                required
+                autocomplete="name"
+              />
+              <div id="customer-name-error" class="form-error" style="display: none;"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="customer-phone">
+                Số điện thoại <span class="form-required">*</span>
+              </label>
+              <input
+                type="tel"
+                id="customer-phone"
+                class="form-control"
+                placeholder="Ví dụ: 0901234567"
+                required
+                autocomplete="tel"
+              />
+              <div id="customer-phone-error" class="form-error" style="display: none;"></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="customer-email">
+              Email nhận xác nhận đơn hàng <span class="form-required">*</span>
+            </label>
+            <input
+              type="email"
+              id="customer-email"
+              class="form-control"
+              placeholder="Ví dụ: khachhang@gmail.com"
+              required
+              autocomplete="email"
+            />
+            <div id="customer-email-error" class="form-error" style="display: none;"></div>
+            <div class="form-hint">Hệ thống sẽ gửi thông tin xác nhận đơn hàng đến địa chỉ email này.</div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label class="form-label" for="address-province">
+                Tỉnh / Thành phố <span class="form-required">*</span>
+              </label>
+              <input
+                type="text"
+                id="address-province"
+                class="form-control"
+                placeholder="TP. Hồ Chí Minh"
+                required
+              />
+              <div id="address-province-error" class="form-error" style="display: none;"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="address-district">
+                Quận / Huyện <span class="form-required">*</span>
+              </label>
+              <input
+                type="text"
+                id="address-district"
+                class="form-control"
+                placeholder="Quận 1"
+                required
+              />
+              <div id="address-district-error" class="form-error" style="display: none;"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="address-ward">
+                Phường / Xã <span class="form-required">*</span>
+              </label>
+              <input
+                type="text"
+                id="address-ward"
+                class="form-control"
+                placeholder="Phường Bến Nghé"
+                required
+              />
+              <div id="address-ward-error" class="form-error" style="display: none;"></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="address-detail">
+              Địa chỉ chi tiết (Số nhà, tên đường, tòa nhà) <span class="form-required">*</span>
+            </label>
+            <input
+              type="text"
+              id="address-detail"
+              class="form-control"
+              placeholder="Ví dụ: 123 Đường Nguyễn Huệ"
+              required
+              autocomplete="street-address"
+            />
+            <div id="address-detail-error" class="form-error" style="display: none;"></div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="customer-note">Ghi chú giao hàng (Không bắt buộc)</label>
+            <textarea
+              id="customer-note"
+              class="form-control"
+              rows="3"
+              placeholder="Ví dụ: Giao giờ hành chính, gọi trước khi giao..."
+            ></textarea>
+          </div>
+        </section>
+
+        <!-- Phương thức thanh toán -->
+        <section class="checkout-card" aria-labelledby="heading-payment">
+          <h2 id="heading-payment" class="checkout-card-title">2. Phương thức thanh toán</h2>
+
+          <div class="payment-methods-list" role="radiogroup" aria-labelledby="heading-payment">
+            <label class="payment-option-card is-selected">
+              <input
+                type="radio"
+                name="payment_method"
+                value="cod"
+                class="payment-option-radio"
+                checked
+              />
+              <div class="payment-option-body">
+                <div class="payment-option-header">
+                  <span class="payment-option-name">COD — Thanh toán tiền mặt khi nhận hàng</span>
+                  <span class="badge badge-in-stock">Sẵn sàng</span>
+                </div>
+                <p class="payment-option-desc">
+                  Quý khách kiểm tra và thanh toán bằng tiền mặt trực tiếp cho nhân viên giao hàng khi nhận sản phẩm.
+                </p>
+              </div>
+            </label>
+
+            <label class="payment-option-card">
+              <input
+                type="radio"
+                name="payment_method"
+                value="bank_transfer"
+                class="payment-option-radio"
+              />
+              <div class="payment-option-body">
+                <div class="payment-option-header">
+                  <span class="payment-option-name">Internet Banking / Chuyển khoản ngân hàng</span>
+                  <span class="badge badge-in-stock">Đối soát thủ công</span>
+                </div>
+                <p class="payment-option-desc">
+                  Chuyển khoản theo mã đơn hàng sau khi đặt. Đơn hàng sẽ ở trạng thái chờ xác nhận thanh toán.
+                </p>
+              </div>
+            </label>
+
+            <label class="payment-option-card is-unconfigured">
+              <input
+                type="radio"
+                name="payment_method"
+                value="momo"
+                class="payment-option-radio"
+              />
+              <div class="payment-option-body">
+                <div class="payment-option-header">
+                  <span class="payment-option-name">Ví điện tử MoMo</span>
+                  <span class="badge badge-demo">Phương thức đang được cấu hình</span>
+                </div>
+                <p class="payment-option-desc">
+                  Thanh toán trực tuyến qua cổng MoMo (Yêu cầu cấu hình Merchant Credentials trên Supabase Edge Function).
+                </p>
+              </div>
+            </label>
+
+            <label class="payment-option-card is-unconfigured">
+              <input
+                type="radio"
+                name="payment_method"
+                value="vnpay"
+                class="payment-option-radio"
+              />
+              <div class="payment-option-body">
+                <div class="payment-option-header">
+                  <span class="payment-option-name">Cổng thanh toán VNPay</span>
+                  <span class="badge badge-demo">Phương thức đang được cấu hình</span>
+                </div>
+                <p class="payment-option-desc">
+                  Thanh toán qua QR / Thẻ ATM nội địa VNPay (Yêu cầu cấu hình Merchant Credentials trên Supabase Edge Function).
+                </p>
+              </div>
+            </label>
+          </div>
+
+          <div id="bank-transfer-info-box" class="alert-box alert-info" style="display: none; margin-top: 16px; margin-bottom: 0;">
+            <strong>Thông tin tài khoản nhận chuyển khoản:</strong>
+            <div id="bank-account-details" style="margin-top: 6px;"></div>
+          </div>
+
+          <div id="gateway-config-notice-box" class="alert-box alert-warning" style="display: none; margin-top: 16px; margin-bottom: 0;">
+            <strong>Lưu ý bảo mật:</strong> Cổng thanh toán trực tuyến MoMo / VNPay hiện đang ở trạng thái <em>“Phương thức đang được cấu hình”</em> (chờ chủ website bổ sung khóa Merchant trên Supabase Edge Functions). Hệ thống không giả lập thanh toán thành công; vui lòng chọn <strong>COD</strong> hoặc <strong>Chuyển khoản ngân hàng</strong> để hoàn tất đặt hàng ngay.
+          </div>
+        </section>
+      </form>
+
+      <!-- Tóm tắt đơn hàng -->
+      <aside id="checkout-summary-mount" aria-label="Tóm tắt đơn hàng"></aside>
+    </div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="js/pages/checkout.js"></script>
+  <script src="js/standalone-runtime.js" defer></script>
+</body>
+</html>

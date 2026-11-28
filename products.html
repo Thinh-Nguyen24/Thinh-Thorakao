@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cửa hàng mỹ phẩm thiên nhiên Thorakao — Tìm kiếm, lọc theo danh mục và sắp xếp theo giá." />
+  <title>Cửa hàng sản phẩm — Thorakao</title>
+  <link rel="icon" href="assets/images/logo/logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages/products.css" />
+</head>
+<body data-page="products">
+  <a href="#main-content" class="skip-link">Chuyển đến nội dung chính</a>
+
+  <div id="site-header-mount"></div>
+
+  <!-- Page Hero Banner giống trang Cửa hàng sacdep24.monamedia.net -->
+  <section class="page-hero-banner" aria-label="Tiêu đề trang">
+    <div class="container">
+      <span class="sec-eyebrow">Thorakao Official Store</span>
+      <h1 class="page-title" id="catalog-page-title">Tất cả sản phẩm Thorakao</h1>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol class="breadcrumb-list">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li class="breadcrumb-separator" aria-hidden="true">/</li>
+          <li class="breadcrumb-current" id="breadcrumb-current-cat" aria-current="page">Sản phẩm</li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <main id="main-content" class="container">
+    <div class="mona-shop-layout">
+      <!-- Cột trái: Sidebar lọc danh mục & ưu đãi giống sacdep24.monamedia.net -->
+      <aside class="mona-shop-sidebar" aria-label="Bộ lọc cửa hàng">
+        <div class="sidebar-widget">
+          <h2 class="sidebar-widget-title">Danh mục sản phẩm</h2>
+          <div id="sidebar-category-list" class="sidebar-cat-list"></div>
+        </div>
+
+        <div class="sidebar-widget" style="background-color: var(--color-warm-bg);">
+          <h2 class="sidebar-widget-title">Ưu đãi vận chuyển</h2>
+          <p style="font-size: 14px; color: var(--color-text); line-height: 1.6; margin-bottom: 12px;">
+            Miễn phí giao hàng toàn quốc cho đơn hàng từ <strong class="text-primary">200.000 ₫</strong>.
+          </p>
+          <p style="font-size: 13px; color: var(--color-text-muted); line-height: 1.5;">
+            Đơn hàng dưới 200.000 ₫ áp dụng mức phí vận chuyển tiêu chuẩn <strong>35.000 ₫</strong>.
+          </p>
+        </div>
+
+        <div class="sidebar-widget">
+          <h2 class="sidebar-widget-title">Gợi ý nổi bật</h2>
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <a href="product.html?id=22222222-2222-4222-8222-222222222203" style="display: flex; gap: 12px; align-items: center;">
+              <img src="assets/images/products/kem-nghe-7g.jpg" alt="Kem Nghệ Thorakao 7g" style="width: 56px; height: 56px; object-fit: contain; border: 1px solid var(--color-border); border-radius: 6px; padding: 4px;" />
+              <div>
+                <div style="font-size: 13.5px; font-weight: 700;">Kem Nghệ Thorakao 7g</div>
+                <div class="text-primary" style="font-size: 13.5px; font-weight: 800;">47.000 ₫</div>
+              </div>
+            </a>
+            <a href="product.html?id=22222222-2222-4222-8222-222222222205" style="display: flex; gap: 12px; align-items: center;">
+              <img src="assets/images/products/dau-goi-hoa-buoi-400ml.png" alt="Dầu Gội Hoa Bưởi 400ml" style="width: 56px; height: 56px; object-fit: contain; border: 1px solid var(--color-border); border-radius: 6px; padding: 4px;" />
+              <div>
+                <div style="font-size: 13.5px; font-weight: 700;">Dầu Gội Hoa Bưởi 400ml</div>
+                <div class="text-primary" style="font-size: 13.5px; font-weight: 800;">104.000 ₫</div>
+              </div>
+            </a>
+            <a href="product.html?id=22222222-2222-4222-8222-222222222201" style="display: flex; gap: 12px; align-items: center;">
+              <img src="assets/images/products/SP-KemMassage.jpg" alt="Kem Massage Gừng 200g" style="width: 56px; height: 56px; object-fit: contain; border: 1px solid var(--color-border); border-radius: 6px; padding: 4px;" />
+              <div>
+                <div style="font-size: 13.5px; font-weight: 700;">Kem Massage Gừng 200g</div>
+                <div class="text-primary" style="font-size: 13.5px; font-weight: 800;">146.000 ₫</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Cột phải: Thanh công cụ & Lưới sản phẩm -->
+      <div class="mona-shop-main">
+        <!-- Bộ lọc danh mục nhanh dạng pills -->
+        <div id="catalog-category-pills" class="catalog-category-pills" role="group" aria-label="Lọc theo danh mục"></div>
+
+        <!-- Thanh công cụ tìm kiếm & sắp xếp -->
+        <div class="catalog-toolbar">
+          <form id="catalog-search-form" class="catalog-filters" role="search">
+            <div class="catalog-search-box">
+              <label for="catalog-search-input" class="sr-only">Tìm kiếm theo tên sản phẩm</label>
+              <input
+                type="search"
+                id="catalog-search-input"
+                class="form-control"
+                placeholder="Nhập tên sản phẩm cần tìm..."
+              />
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Tìm kiếm</button>
+          </form>
+
+          <div class="catalog-sort-group">
+            <label for="catalog-sort-select" class="catalog-sort-label">Sắp xếp theo:</label>
+            <select id="catalog-sort-select" class="catalog-sort-select">
+              <option value="default">Mặc định</option>
+              <option value="price_asc">Giá tăng dần</option>
+              <option value="price_desc">Giá giảm dần</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="catalog-meta">
+          <span id="catalog-result-count">Đang tải sản phẩm...</span>
+        </div>
+
+        <!-- Lưới sản phẩm -->
+        <div id="catalog-products-mount"></div>
+
+        <!-- Phân trang -->
+        <div id="catalog-pagination-mount"></div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="js/pages/products.js"></script>
+  <script src="js/standalone-runtime.js" defer></script>
+</body>
+</html>

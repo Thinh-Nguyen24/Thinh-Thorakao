@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 270" width="270" height="270">
+  <rect width="270" height="270" fill="#FDF8F9" rx="12"/>
+  <rect x="16" y="16" width="238" height="28" rx="6" fill="#AE1928" opacity="0.1"/>
+  <text x="135" y="34" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#AE1928" text-anchor="middle">DỮ LIỆU MẪU — TODO ẢNH THẬT</text>
+  <ellipse cx="135" cy="185" rx="50" ry="10" fill="#E6E6E6"/>
+  <rect x="92" y="112" width="86" height="64" rx="16" fill="#F48FB1" stroke="#C2185B" stroke-width="2"/>
+  <rect x="98" y="94" width="74" height="20" rx="6" fill="#FFFFFF" stroke="#C2185B" stroke-width="2"/>
+  <rect x="104" y="130" width="62" height="28" rx="4" fill="#FFFFFF"/>
+  <text x="135" y="143" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#AE1928" text-anchor="middle">THORAKAO</text>
+  <text x="135" y="154" font-family="Arial, sans-serif" font-size="7.5" fill="#880E4F" text-anchor="middle">DƯỠNG ẨM MẪU</text>
+  <text x="135" y="232" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Kem Dưỡng Ẩm Hoa Hồng</text>
+  <text x="135" y="248" font-family="Arial, sans-serif" font-size="10" fill="#6B6B6B" text-anchor="middle">Placeholder minh họa lưới 4 cột</text>
+</svg>

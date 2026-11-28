@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 270" width="270" height="270">
+  <rect width="270" height="270" fill="#F7FAF8" rx="12"/>
+  <rect x="16" y="16" width="238" height="28" rx="6" fill="#AE1928" opacity="0.1"/>
+  <text x="135" y="34" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#AE1928" text-anchor="middle">DỮ LIỆU MẪU — TODO ẢNH THẬT</text>
+  <ellipse cx="135" cy="195" rx="44" ry="8" fill="#E6E6E6"/>
+  <path d="M105 75 H165 L157 170 H113 Z" fill="#8BC34A" opacity="0.85" stroke="#558B2F" stroke-width="2"/>
+  <rect x="115" y="170" width="40" height="20" rx="4" fill="#FFFFFF" stroke="#558B2F" stroke-width="2"/>
+  <rect x="113" y="102" width="44" height="44" rx="6" fill="#FFFFFF"/>
+  <text x="135" y="122" font-family="Arial, sans-serif" font-size="8" font-weight="bold" fill="#AE1928" text-anchor="middle">THORAKAO</text>
+  <text x="135" y="135" font-family="Arial, sans-serif" font-size="7" fill="#2E7D32" text-anchor="middle">SỮA RỬA MẶT</text>
+  <text x="135" y="232" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Sữa Rửa Mặt Thảo Mộc</text>
+  <text x="135" y="248" font-family="Arial, sans-serif" font-size="10" fill="#6B6B6B" text-anchor="middle">Placeholder minh họa lưới 4 cột</text>
+</svg>
