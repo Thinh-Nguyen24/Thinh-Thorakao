@@ -61,18 +61,6 @@ export function renderProductCard(product) {
             loading="lazy"
           />
         </a>
-        <div class="product-card-hover-bar">
-          <button
-            type="button"
-            class="btn btn-primary btn-sm btn-block"
-            data-add-to-cart="${escapeHtml(product.id)}"
-            data-product-name="${escapeHtml(product.name)}"
-            data-product-stock="${Number(product.stock_quantity || 0)}"
-            ${isOutOfStock ? 'disabled title="Sản phẩm hiện đang hết hàng"' : ''}
-          >
-            ${isOutOfStock ? 'Tạm hết hàng' : '+ Thêm vào giỏ hàng'}
-          </button>
-        </div>
       </div>
 
       <div class="product-card-body">
