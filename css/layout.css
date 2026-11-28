@@ -3,79 +3,7 @@
    Bố cục chuẩn theo https://sacdep24.monamedia.net/
    ========================================================================== */
 
-/* 1. Tầng 1: Mona Dark Topbar (mona-header-top wdt-dark-bg) */
-.mona-header-top {
-  background-color: var(--color-dark-bar);
-  color: rgba(255, 255, 255, 0.88);
-  font-size: 13px;
-  padding: 9px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.mona-header-top-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.mona-top-contact-list {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.mona-top-contact-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: rgba(255, 255, 255, 0.88);
-  transition: color var(--transition-fast);
-}
-
-.mona-top-contact-item:hover {
-  color: #FFFFFF;
-}
-
-.mona-top-contact-item svg {
-  color: var(--color-accent-gold);
-  flex-shrink: 0;
-}
-
-.mona-top-right-list {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-}
-
-.mona-top-divider {
-  width: 1px;
-  height: 13px;
-  background-color: rgba(255, 255, 255, 0.2);
-}
-
-.mona-currency-badge {
-  font-weight: 700;
-  color: var(--color-accent-gold);
-  letter-spacing: 0.4px;
-}
-
-.mona-top-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: rgba(255, 255, 255, 0.9);
-  font-weight: 600;
-  transition: color var(--transition-fast);
-}
-
-.mona-top-link:hover {
-  color: var(--color-accent-gold);
-}
-
-/* 2. Tầng 2: Sticky / Fixed Main Header (luôn cố định ở đầu trang khi lăn chuột) */
+/* 1. Sticky / Fixed Main Header (luôn cố định ở đầu trang khi lăn chuột) */
 #site-header-mount {
   position: relative;
   z-index: 1000;
@@ -608,9 +536,6 @@
 }
 
 @media (max-width: 960px) {
-  .mona-header-top {
-    display: none;
-  }
   .header-inner {
     grid-template-columns: 1fr auto;
   }

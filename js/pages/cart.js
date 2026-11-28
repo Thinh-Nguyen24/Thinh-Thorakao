@@ -4,7 +4,7 @@
  * - Hiển thị điều kiện miễn phí vận chuyển từ 200.000 VNĐ (dưới 200.000 VNĐ phí ship 35.000 VNĐ).
  * - Khối gợi ý sản phẩm mua kèm.
  */
-import { initSiteHeader } from '../components/header.js?v=4';
+import { initSiteHeader } from '../components/header.js?v=5';
 import { initSiteFooter } from '../components/footer.js';
 import { renderLoadingState, renderEmptyState } from '../components/loading.js';
 import {

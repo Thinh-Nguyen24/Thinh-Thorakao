@@ -5,7 +5,7 @@
  * - Hiển thị 4 phương thức thanh toán: COD, Internet Banking, MoMo, VNPay
  * - Gửi dữ liệu lên Edge Function `create-order` để tính lại giá, tồn kho, phí ship ở server
  */
-import { initSiteHeader } from '../components/header.js?v=4';
+import { initSiteHeader } from '../components/header.js?v=5';
 import { initSiteFooter } from '../components/footer.js';
 import { renderLoadingState, renderEmptyState } from '../components/loading.js';
 import { renderShippingNotice } from '../components/shipping-notice.js';
