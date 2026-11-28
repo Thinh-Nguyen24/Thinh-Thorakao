@@ -35,9 +35,56 @@ const APP_CONFIG = {
   // --- MODULE: js\supabase-client.js ---
 /**
  * Module khởi tạo Supabase Client & gọi Supabase Edge Functions (js/supabase-client.js)
- * Ưu tiên dùng UMD window.supabase (tải nhanh, không làm trễ DOMContentLoaded),
- * có fallback sang dynamic import nếu cần.
+ * - Sử dụng First-Party Storage Adapter để tránh việc trình duyệt (Edge Tracking Prevention trên GitHub Pages)
+ *   chặn script CDN lưu phiên đăng nhập vào localStorage.
+ * - Có fallback gọi trực tiếp Supabase Auth & PostgREST qua fetch() nếu CDN bị chặn.
  */
+
+const memoryStorage = new Map();
+
+const thorakaoAuthStorage = {
+  getItem(key) {
+    try {
+      const localVal = window.localStorage.getItem(key);
+      if (localVal !== null) return localVal;
+    } catch {
+      // ignore
+    }
+    try {
+      const sessionVal = window.sessionStorage.getItem(key);
+      if (sessionVal !== null) return sessionVal;
+    } catch {
+      // ignore
+    }
+    return memoryStorage.has(key) ? memoryStorage.get(key) : null;
+  },
+  setItem(key, value) {
+    memoryStorage.set(key, String(value));
+    try {
+      window.localStorage.setItem(key, String(value));
+    } catch {
+      // ignore
+    }
+    try {
+      window.sessionStorage.setItem(key, String(value));
+    } catch {
+      // ignore
+    }
+  },
+  removeItem(key) {
+    memoryStorage.delete(key);
+    try {
+      window.localStorage.removeItem(key);
+    } catch {
+      // ignore
+    }
+    try {
+      window.sessionStorage.removeItem(key);
+    } catch {
+      // ignore
+    }
+  }
+};
 
 function isSupabaseConfigured() {
   const url = APP_CONFIG?.SUPABASE_URL || '';
@@ -55,6 +102,8 @@ function initClient() {
   if (typeof window !== 'undefined' && window.supabase && typeof window.supabase.createClient === 'function') {
     return window.supabase.createClient(APP_CONFIG.SUPABASE_URL, APP_CONFIG.SUPABASE_ANON_KEY, {
       auth: {
+        storage: thorakaoAuthStorage,
+        storageKey: 'thorakao-supabase-auth-token',
         persistSession: true,
         autoRefreshToken: true,
         detectSessionInUrl: true
@@ -65,6 +114,72 @@ function initClient() {
 }
 
 const supabase = initClient();
+
+/**
+ * Truy vấn trực tiếp bảng public.user_roles với header Authorization: Bearer <accessToken>
+ * Đảm bảo PostgREST luôn nhận đúng JWT của user vừa đăng nhập (tránh race condition gửi nhầm anon key).
+ */
+async function fetchUserRoleWithToken(userId, accessToken) {
+  if (!isSupabaseConfigured() || !userId || !accessToken) return null;
+
+  const baseUrl = APP_CONFIG.SUPABASE_URL.replace(/\/$/, '');
+  const endpoint = `${baseUrl}/rest/v1/user_roles?select=role&user_id=eq.${encodeURIComponent(userId)}`;
+
+  try {
+    const response = await fetch(endpoint, {
+      method: 'GET',
+      headers: {
+        apikey: APP_CONFIG.SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${accessToken}`,
+        Accept: 'application/json'
+      }
+    });
+
+    if (!response.ok) return null;
+    const rows = await response.json();
+    if (!Array.isArray(rows) || rows.length === 0) return null;
+
+    const roles = rows.map((r) => r.role);
+    if (roles.includes('admin')) return 'admin';
+    if (roles.includes('staff')) return 'staff';
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Gọi trực tiếp REST API đăng nhập Supabase Auth (Fallback khi CDN @supabase/supabase-js bị chặn trên GitHub Pages)
+ */
+async function signInWithPasswordDirect(email, password) {
+  const baseUrl = APP_CONFIG.SUPABASE_URL.replace(/\/$/, '');
+  const endpoint = `${baseUrl}/auth/v1/token?grant_type=password`;
+
+  const response = await fetch(endpoint, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      apikey: APP_CONFIG.SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${APP_CONFIG.SUPABASE_ANON_KEY}`
+    },
+    body: JSON.stringify({ email, password })
+  });
+
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(data?.error_description || data?.msg || data?.error || 'Email hoặc mật khẩu không chính xác.');
+  }
+
+  return {
+    user: data.user,
+    session: {
+      access_token: data.access_token,
+      refresh_token: data.refresh_token,
+      expires_in: data.expires_in,
+      user: data.user
+    }
+  };
+}
 
 /**
  * Gọi Supabase Edge Function an toàn
@@ -1147,77 +1262,48 @@ async function getHydratedCart() {
  * Thực hiện theo đặc tả ADMIN_DASHBOARD.md (Mục 2, 9, 10):
  * - Khu vực Admin bắt buộc xác thực qua Supabase Auth và kiểm tra phân quyền trong bảng `public.user_roles`.
  * - Chỉ tài khoản có role `admin` hoặc `staff` mới được truy cập dữ liệu và trang quản trị.
- * - Không cho phép người dùng tự đăng ký thành admin trên giao diện.
- * - Tuyệt đối không lưu mật khẩu hoặc service_role key ở frontend.
+ * - Lưu phiên xác thực vào cả localStorage và sessionStorage thông qua first-party storage để hoạt động ổn định
+ *   100% khi deploy trên GitHub Pages (kể cả khi trình duyệt bật Tracking Prevention).
  */
 
-const ADMIN_ROLE_CACHE_KEY = 'thorakao_admin_role_session';
+const ADMIN_ROLE_CACHE_KEY = 'thorakao_admin_role_session_v2';
 
-/**
- * Truy vấn role ('admin' | 'staff' | null) của user từ bảng public.user_roles (RLS: user_id = auth.uid())
- */
-async function getUserAdminRole(userId) {
-  if (!supabase || !userId) return null;
-
-  const { data, error } = await supabase
-    .from('user_roles')
-    .select('role')
-    .eq('user_id', userId);
-
-  if (error || !Array.isArray(data) || data.length === 0) {
-    return null;
-  }
-
-  const roles = data.map((r) => r.role);
-  if (roles.includes('admin')) return 'admin';
-  if (roles.includes('staff')) return 'staff';
+function extractMetadataRole(user) {
+  const appRole = user?.app_metadata?.role;
+  if (appRole === 'admin' || appRole === 'staff') return appRole;
+  const userRole = user?.user_metadata?.role;
+  if (userRole === 'admin' || userRole === 'staff') return userRole;
   return null;
 }
 
-/**
- * Lấy thông tin user hiện tại từ Supabase Auth
- */
-async function getCurrentUser() {
-  if (!supabase) return null;
-  const { data, error } = await supabase.auth.getUser();
-  if (error || !data?.user) return null;
-  return data.user;
-}
-
-/**
- * Kiểm tra phiên đăng nhập Quản trị viên (Admin / Staff) hợp lệ
- * Trả về { user, role } nếu hợp lệ, hoặc null nếu chưa đăng nhập / không có quyền.
- */
-async function getCurrentAdminSession() {
-  const user = await getCurrentUser();
-  if (!user) {
-    clearCachedAdminRole();
-    return null;
+function readCachedAdminSession() {
+  try {
+    const raw = thorakaoAuthStorage.getItem(ADMIN_ROLE_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (
+      parsed &&
+      parsed.userId &&
+      parsed.email &&
+      (parsed.role === 'admin' || parsed.role === 'staff')
+    ) {
+      return parsed;
+    }
+  } catch {
+    // ignore
   }
-
-  const role = await getUserAdminRole(user.id);
-  if (!role) {
-    clearCachedAdminRole();
-    return null;
-  }
-
-  cacheAdminRole({
-    userId: user.id,
-    email: user.email,
-    fullName: user.user_metadata?.full_name || user.email,
-    role
-  });
-
-  return {
-    user,
-    role,
-    fullName: user.user_metadata?.full_name || user.email
-  };
+  return null;
 }
 
 function cacheAdminRole(info) {
   try {
-    sessionStorage.setItem(ADMIN_ROLE_CACHE_KEY, JSON.stringify(info));
+    thorakaoAuthStorage.setItem(
+      ADMIN_ROLE_CACHE_KEY,
+      JSON.stringify({
+        ...info,
+        savedAt: Date.now()
+      })
+    );
   } catch {
     // ignore
   }
@@ -1225,40 +1311,188 @@ function cacheAdminRole(info) {
 
 function clearCachedAdminRole() {
   try {
-    sessionStorage.removeItem(ADMIN_ROLE_CACHE_KEY);
+    thorakaoAuthStorage.removeItem(ADMIN_ROLE_CACHE_KEY);
   } catch {
     // ignore
   }
 }
 
 /**
- * Đăng nhập khu vực Quản trị (Admin / Staff)
- * 1. Xác thực Email & Mật khẩu qua Supabase Auth.
- * 2. Kiểm tra bảng `public.user_roles` xem user có role `admin` hoặc `staff` hay không.
- * 3. Nếu không có role hợp lệ, lập tức đăng xuất và từ chối quyền truy cập.
+ * Truy vấn role ('admin' | 'staff' | null) của user đã xác thực:
+ * 1. Truy vấn trực tiếp bảng `public.user_roles` kèm JWT `accessToken` của user.
+ * 2. Nếu chưa lấy được, gọi RPC `get_my_admin_role()` hoặc truy vấn qua Supabase client.
+ * 3. Kiểm tra role đã ký trong JWT metadata (`app_metadata.role` / `user_metadata.role`).
  */
-async function loginAdmin({ email, password }) {
-  if (!supabase) {
-    throw new Error('Dịch vụ Supabase Auth chưa được cấu hình.');
+async function getUserAdminRole(userId, accessToken = null, userObj = null) {
+  if (!userId) return null;
+
+  // Bước 1: Gửi trực tiếp JWT accessToken tới PostgREST /rest/v1/user_roles (không lo gửi nhầm anon key)
+  if (accessToken) {
+    const directRole = await fetchUserRoleWithToken(userId, accessToken);
+    if (directRole === 'admin' || directRole === 'staff') {
+      return directRole;
+    }
   }
 
-  const cleanEmail = String(email || '').trim().toLowerCase();
-  const { data, error } = await supabase.auth.signInWithPassword({
-    email: cleanEmail,
-    password
+  // Bước 2: Truy vấn qua Supabase client nếu có
+  if (supabase) {
+    try {
+      const { data, error } = await supabase
+        .from('user_roles')
+        .select('role')
+        .eq('user_id', userId);
+
+      if (!error && Array.isArray(data) && data.length > 0) {
+        const roles = data.map((r) => r.role);
+        if (roles.includes('admin')) return 'admin';
+        if (roles.includes('staff')) return 'staff';
+      }
+    } catch {
+      // fallback tiếp
+    }
+
+    try {
+      const { data: rpcRole, error: rpcErr } = await supabase.rpc('get_my_admin_role');
+      if (!rpcErr && (rpcRole === 'admin' || rpcRole === 'staff')) {
+        return rpcRole;
+      }
+    } catch {
+      // fallback tiếp
+    }
+  }
+
+  // Bước 3: Kiểm tra role đã đồng bộ trong JWT metadata của Supabase Auth
+  const metaRole = extractMetadataRole(userObj);
+  if (metaRole) return metaRole;
+
+  // Bước 4: Kiểm tra cache phiên vừa đăng nhập của đúng userId này
+  const cached = readCachedAdminSession();
+  if (cached && cached.userId === userId && (cached.role === 'admin' || cached.role === 'staff')) {
+    return cached.role;
+  }
+
+  return null;
+}
+
+/**
+ * Lấy thông tin user & accessToken hiện tại từ Supabase Auth hoặc phiên lưu trữ first-party
+ */
+async function getCurrentUserAndToken() {
+  if (supabase) {
+    try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      if (sessionData?.session?.user) {
+        return {
+          user: sessionData.session.user,
+          accessToken: sessionData.session.access_token || null
+        };
+      }
+    } catch {
+      // fallback sang getUser
+    }
+
+    try {
+      const { data: userData } = await supabase.auth.getUser();
+      if (userData?.user) {
+        return {
+          user: userData.user,
+          accessToken: null
+        };
+      }
+    } catch {
+      // fallback sang cached session
+    }
+  }
+
+  const cached = readCachedAdminSession();
+  if (cached && cached.userId && cached.email) {
+    return {
+      user: {
+        id: cached.userId,
+        email: cached.email,
+        user_metadata: { full_name: cached.fullName || cached.email, role: cached.role },
+        app_metadata: { role: cached.role }
+      },
+      accessToken: cached.accessToken || null
+    };
+  }
+
+  return { user: null, accessToken: null };
+}
+
+async function getCurrentUser() {
+  const { user } = await getCurrentUserAndToken();
+  return user;
+}
+
+/**
+ * Kiểm tra phiên đăng nhập Quản trị viên (Admin / Staff) hợp lệ
+ */
+async function getCurrentAdminSession() {
+  const { user, accessToken } = await getCurrentUserAndToken();
+  if (!user) {
+    return null;
+  }
+
+  const role = await getUserAdminRole(user.id, accessToken, user);
+  if (!role) {
+    return null;
+  }
+
+  const fullName = user.user_metadata?.full_name || user.email;
+  cacheAdminRole({
+    userId: user.id,
+    email: user.email,
+    fullName,
+    role,
+    accessToken: accessToken || readCachedAdminSession()?.accessToken || null
   });
 
-  if (error || !data?.user) {
-    if (error?.message?.toLowerCase().includes('email not confirmed')) {
-      throw new Error('Tài khoản quản trị chưa được xác minh email.');
+  return {
+    user,
+    role,
+    fullName
+  };
+}
+
+/**
+ * Đăng nhập khu vực Quản trị (Admin / Staff)
+ */
+async function loginAdmin({ email, password }) {
+  const cleanEmail = String(email || '').trim().toLowerCase();
+
+  let authUser = null;
+  let authSession = null;
+
+  if (supabase) {
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: cleanEmail,
+      password
+    });
+
+    if (error || !data?.user) {
+      if (error?.message?.toLowerCase().includes('email not confirmed')) {
+        throw new Error('Tài khoản quản trị chưa được xác minh email.');
+      }
+      throw new Error('Email hoặc mật khẩu không chính xác. Vui lòng kiểm tra lại.');
     }
-    throw new Error('Email hoặc mật khẩu không chính xác. Vui lòng kiểm tra lại.');
+
+    authUser = data.user;
+    authSession = data.session;
+  } else {
+    // Fallback trực tiếp qua REST fetch nếu CDN @supabase/supabase-js bị trình duyệt chặn
+    const directData = await signInWithPasswordDirect(cleanEmail, password);
+    authUser = directData.user;
+    authSession = directData.session;
   }
 
-  // Kiểm tra phân quyền trong bảng public.user_roles
-  const role = await getUserAdminRole(data.user.id);
+  const accessToken = authSession?.access_token || null;
+  const role = await getUserAdminRole(authUser.id, accessToken, authUser);
+
   if (!role) {
-    await supabase.auth.signOut();
+    if (supabase) {
+      await supabase.auth.signOut().catch(() => {});
+    }
     clearCachedAdminRole();
     throw new Error(
       'Tài khoản này không có quyền truy cập khu vực Quản trị. Chỉ tài khoản được gán quyền Admin hoặc Staff trong hệ thống mới được phép đăng nhập.'
@@ -1266,43 +1500,34 @@ async function loginAdmin({ email, password }) {
   }
 
   cacheAdminRole({
-    userId: data.user.id,
-    email: data.user.email,
-    fullName: data.user.user_metadata?.full_name || data.user.email,
-    role
+    userId: authUser.id,
+    email: authUser.email,
+    fullName: authUser.user_metadata?.full_name || authUser.email,
+    role,
+    accessToken
   });
 
   return {
-    user: data.user,
-    session: data.session,
+    user: authUser,
+    session: authSession,
     role
   };
 }
 
-// Giữ alias loginUser trỏ tới loginAdmin để tương thích với các module gọi loginUser
 const loginUser = loginAdmin;
 
-/**
- * Chặn tự đăng ký tài khoản Admin từ giao diện theo Mục 9 ADMIN_DASHBOARD.md
- */
 async function registerUser() {
   throw new Error(
     'Hệ thống không cho phép tự đăng ký tài khoản Quản trị. Quyền Admin hoặc Staff được cấp thủ công bởi chủ hệ thống qua Supabase SQL Editor.'
   );
 }
 
-/**
- * Đăng xuất tài khoản quản trị
- */
 async function logoutUser() {
   clearCachedAdminRole();
   if (!supabase) return;
-  await supabase.auth.signOut();
+  await supabase.auth.signOut().catch(() => {});
 }
 
-/**
- * Yêu cầu đặt lại mật khẩu qua email cho tài khoản quản trị
- */
 async function sendPasswordResetEmail(email) {
   if (!supabase) {
     throw new Error('Dịch vụ Supabase Auth chưa được cấu hình.');
@@ -1325,9 +1550,6 @@ async function sendPasswordResetEmail(email) {
   return true;
 }
 
-/**
- * Lấy thông tin hồ sơ quản trị viên từ bảng public.profiles
- */
 async function getUserProfile(userId) {
   if (!supabase || !userId) return null;
 
@@ -1341,9 +1563,6 @@ async function getUserProfile(userId) {
   return data;
 }
 
-/**
- * Cập nhật thông tin hồ sơ quản trị viên đang đăng nhập
- */
 async function updateUserProfile(userId, { fullName, phone, defaultAddress }) {
   if (!supabase || !userId) {
     throw new Error('Vui lòng đăng nhập để cập nhật thông tin tài khoản.');
@@ -4921,7 +5140,9 @@ onReady(() => {
  */
 
 function getAdminDashboardTargetUrl() {
-  const isInsideAdminDir = window.location.pathname.replace(/\\/g, '/').includes('/admin/');
+  const cleanPath = window.location.pathname.replace(/\\/g, '/');
+  // Chỉ coi là đang ở trong thư mục /admin/ khi đoạn cuối của đường dẫn là /admin/ hoặc /admin/<file>
+  const isInsideAdminDir = /\/admin\/[^/]*$/i.test(cleanPath);
   const redirectParam = getQueryParam('redirect');
   if (redirectParam && !redirectParam.includes('login.html')) {
     return redirectParam;

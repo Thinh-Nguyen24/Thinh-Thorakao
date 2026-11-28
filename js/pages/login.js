@@ -17,7 +17,9 @@ import {
 import { escapeHtml, validateEmail, getQueryParam, onReady } from '../utils/format.js';
 
 function getAdminDashboardTargetUrl() {
-  const isInsideAdminDir = window.location.pathname.replace(/\\/g, '/').includes('/admin/');
+  const cleanPath = window.location.pathname.replace(/\\/g, '/');
+  // Chỉ coi là đang ở trong thư mục /admin/ khi đoạn cuối của đường dẫn là /admin/ hoặc /admin/<file>
+  const isInsideAdminDir = /\/admin\/[^/]*$/i.test(cleanPath);
   const redirectParam = getQueryParam('redirect');
   if (redirectParam && !redirectParam.includes('login.html')) {
     return redirectParam;
