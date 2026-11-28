@@ -12,7 +12,7 @@ import {
 import {
   renderProductGrid,
   bindProductCardEvents
-} from '../components/product-card.js';
+} from '../components/product-card.js?v=2';
 import { getCategories, getProducts } from '../services/product-service.js';
 import { escapeHtml, getQueryParam, onReady } from '../utils/format.js';
 

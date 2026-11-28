@@ -15,7 +15,7 @@ import { renderShippingNotice } from '../components/shipping-notice.js';
 import {
   renderProductGrid,
   bindProductCardEvents
-} from '../components/product-card.js';
+} from '../components/product-card.js?v=2';
 import { showConfirmModal } from '../components/modal-confirm.js';
 import { showToast } from '../components/toast.js';
 import {

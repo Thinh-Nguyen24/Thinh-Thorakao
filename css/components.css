@@ -249,9 +249,6 @@
   .product-card-actions {
     grid-template-columns: 1fr;
   }
-  .product-card-hover-bar {
-    display: none;
-  }
 }
 
 /* 4. Quantity Selector */

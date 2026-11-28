@@ -15,7 +15,7 @@ import {
 import {
   renderProductGrid,
   bindProductCardEvents
-} from '../components/product-card.js';
+} from '../components/product-card.js?v=2';
 import {
   renderQuantitySelector,
   bindQuantitySelectors
