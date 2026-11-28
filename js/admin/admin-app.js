@@ -23,7 +23,7 @@ import {
   exportReportRowsToCsv
 } from './admin-service.js';
 import { showToast } from '../components/toast.js';
-import { confirmModal } from '../components/modal-confirm.js';
+import { showConfirmModal } from '../components/modal-confirm.js';
 import {
   formatCurrencyVnd,
   formatDateTimeVi,
@@ -31,6 +31,18 @@ import {
   getQueryParam,
   onReady
 } from '../utils/format.js';
+
+function confirmModal({ title, message, confirmText, cancelText } = {}) {
+  return new Promise((resolve) => {
+    showConfirmModal({
+      title,
+      message,
+      confirmText,
+      cancelText,
+      onConfirm: () => resolve(true)
+    });
+  });
+}
 
 let currentAdminSession = null;
 
